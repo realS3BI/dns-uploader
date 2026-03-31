@@ -1,0 +1,36 @@
+name: Release
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+          cache: pnpm
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.8.1
+
+      - name: Install
+        run: pnpm install --frozen-lockfile=false
+
+      - name: Build & Test
+        run: pnpm turbo run build typecheck test
+
+      - name: Version Packages
+        run: pnpm changeset version
+
+      - name: Publish Packages
+        run: pnpm changeset publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

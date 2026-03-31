@@ -1,0 +1,11 @@
+{
+  "name": "@dns-manager/typescript-config",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./base.json": "./base.json",
+    "./library.json": "./library.json",
+    "./react.json": "./react.json"
+  }
+}

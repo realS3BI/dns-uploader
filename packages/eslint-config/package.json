@@ -1,0 +1,12 @@
+{
+  "name": "@dns-manager/eslint-config",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./base": "./base.mjs"
+  },
+  "peerDependencies": {
+    "eslint": "^9.0.0"
+  }
+}

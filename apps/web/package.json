@@ -1,0 +1,37 @@
+{
+  "name": "@dns-manager/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "lint": "eslint src",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@auth/core": "0.37.0",
+    "@convex-dev/auth": "^0.0.89",
+    "@dns-manager/features-dns": "workspace:*",
+    "@dns-manager/provider-hetzner": "workspace:*",
+    "@dns-manager/react-convex": "workspace:*",
+    "@dns-manager/store-adapter-convex": "workspace:*",
+    "@dns-manager/ui": "workspace:*",
+    "convex": "^1.24.8",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.5.0"
+  },
+  "devDependencies": {
+    "@dns-manager/eslint-config": "workspace:*",
+    "@dns-manager/typescript-config": "workspace:*",
+    "@types/react": "^19.0.11",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "eslint": "^9.24.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.2.4",
+    "vitest": "^3.1.1"
+  }
+}
